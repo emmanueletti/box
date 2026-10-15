@@ -37,7 +37,7 @@ clipboard-read = allow
 clipboard-write = allow
 
 # Performance
-gtk-single-instance = desktop
+gtk-single-instance = detect
 
 # Keybindings
 keybind = ctrl+l=clear_screen
