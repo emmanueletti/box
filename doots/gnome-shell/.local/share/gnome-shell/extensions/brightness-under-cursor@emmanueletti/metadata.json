@@ -1,0 +1,6 @@
+{
+  "uuid": "brightness-under-cursor@emmanueletti",
+  "name": "Brightness Under Cursor",
+  "description": "Brightness keys adjust the monitor under the pointer. Laptop panel via GNOME's own backlight, external monitors via ddcutil (DDC/CI).",
+  "shell-version": ["50"]
+}

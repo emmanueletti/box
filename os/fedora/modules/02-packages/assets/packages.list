@@ -24,6 +24,7 @@ bsdtar
 ghostty
 jetbrains-mono-fonts
 gnome-shell-extension-gpaste
+ddcutil
 
 awscli2
 libyaml-devel
