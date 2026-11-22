@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+#
+# Generates a signing key pair as one-line Base64 (DER), good for keys stored
+# in a password manager field or in Rails credentials.
+#
+#   box-random-keypair          # pick the algorithm from a menu
+#   box-random-keypair ed25519  # or name it: ed25519, ecdsa-p256, rsa-3072, rsa-4096
+#
+# Prints both keys and waits. Copy what you need, paste it where it belongs,
+# then press Enter: it wipes the clipboard and its history (box-clipboard-wipe)
+# and the screen and scrollback.
+
+set -euo pipefail
+
+[[ ${1:-} == -h ]] && exec box-help "$0"
+
+algorithms=(ed25519 ecdsa-p256 rsa-3072 rsa-4096)
+
+algorithm="${1:-}"
+if [[ -z $algorithm ]]; then
+  PS3="Algorithm: "
+  select choice in "ed25519 (recommended)" "${algorithms[@]:1}"; do
+    [[ -n $choice ]] && algorithm="${choice%% *}" && break
+  done
+fi
+
+case $algorithm in
+  ed25519) genpkey_args=(-algorithm ed25519) ;;
+  ecdsa-p256) genpkey_args=(-algorithm EC -pkeyopt ec_paramgen_curve:P-256) ;;
+  rsa-3072) genpkey_args=(-algorithm RSA -pkeyopt rsa_keygen_bits:3072) ;;
+  rsa-4096) genpkey_args=(-algorithm RSA -pkeyopt rsa_keygen_bits:4096) ;;
+  *)
+    echo "❌ box-random-keypair: unknown algorithm '$algorithm' (pick one of: ${algorithms[*]})" >&2
+    exit 1
+    ;;
+esac
+
+private_key="$(openssl genpkey -quiet "${genpkey_args[@]}" -outform DER | base64 | tr -d '\n')"
+public_key="$(printf '%s' "$private_key" | base64 -d | openssl pkey -inform DER -pubout -outform DER | base64 | tr -d '\n')"
+
+echo "$algorithm key pair"
+echo
+echo "Private key (secret):"
+echo "$private_key"
+echo
+echo "Public key:"
+echo "$public_key"
+echo
+read -rp "Press Enter once the keys are pasted, to wipe the clipboard, its history and this screen..."
+
+box-clipboard-wipe >/dev/null
+
+unset private_key
+clear && printf '\e[3J'
+[[ -n ${TMUX:-} ]] && tmux clear-history
+
+echo "✅ Wiped the clipboard, the private key's clipboard history and the screen"
