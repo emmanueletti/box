@@ -46,13 +46,14 @@ Do NOT click "Save and continue", approve, or send. Leave the tab open and tell
 the user: invoice number, due date, line items, total. The human saves,
 approves and sends.
 
-## Clean up hours.md
+## Mark invoiced in hours.md
 
-After the user confirms the invoice is saved (ask if they haven't said), reset
-hours.md to just the `# Hours` heading, removing only the entries that went on
-this invoice. Keep anything that was not invoiced. ~/notes is a git repo, so
-history holds the old entries; don't commit there unless asked (other agents
-work in that repo).
+After the user confirms the invoice is saved (ask if they haven't said), move
+the entries that went on this invoice to the bottom of hours.md under a heading
+`## Invoiced #<number> (<invoice date>)`. Don't delete anything; the user
+deletes invoiced sections themselves. Leave un-invoiced entries at the top.
+When reading hours.md (step 0), ignore everything under an `## Invoiced` heading.
+Don't commit in ~/notes unless asked (other agents work in that repo).
 
 ## Known hangups
 
