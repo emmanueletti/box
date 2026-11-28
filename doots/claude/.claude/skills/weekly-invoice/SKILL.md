@@ -5,14 +5,16 @@ description: Draft weekly Fractional CTO invoice for Sean / Brother Creative Age
 
 # Wave invoice for Brother Creative Agency
 
-Input: list of work blocks, each with date, time range, client, work done.
-Example: "Nov 26 12pm-1pm, client Northwest Seminary, website build pre-planning".
+Source: ~/notes/brother-agency/hours.md (user opens it with the `hrs` alias).
+Free-form notes, one work block per line or bullet, e.g.
+"Nov 26 12pm-1pm, Northwest Seminary, website build pre-planning".
+Blocks given in chat are added on top of the file's.
 
 ## Before touching the browser
 
-0. Always ask first: "Any other work blocks this week (date, time range, client,
-   work)?" A weekly invoice usually has several. Don't fill Wave from one block
-   without that confirmation.
+0. Read hours.md. If it has no entries, ask the user for the week's blocks.
+   Otherwise list what you found and ask: "Anything else this week not in
+   hours.md?" Don't fill Wave until confirmed.
 1. Parse each block. Compute hours from time range (12pm-1pm = 1; 1:30-3 = 1.5).
 2. Group blocks with the same client AND same work into one line item, summing hours.
 3. If any block lacks client, work description, or a clear time range, ask the
@@ -43,6 +45,14 @@ Business id: b5432c1e-3981-4681-b98e-ae198fbe6975 (IT'S US STUDIO).
 Do NOT click "Save and continue", approve, or send. Leave the tab open and tell
 the user: invoice number, due date, line items, total. The human saves,
 approves and sends.
+
+## Clean up hours.md
+
+After the user confirms the invoice is saved (ask if they haven't said), reset
+hours.md to just the `# Hours` heading, removing only the entries that went on
+this invoice. Keep anything that was not invoiced. ~/notes is a git repo, so
+history holds the old entries; don't commit there unless asked (other agents
+work in that repo).
 
 ## Known hangups
 
