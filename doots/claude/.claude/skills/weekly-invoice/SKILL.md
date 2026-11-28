@@ -10,6 +10,9 @@ Example: "Nov 26 12pm-1pm, client Northwest Seminary, website build pre-planning
 
 ## Before touching the browser
 
+0. Always ask first: "Any other work blocks this week (date, time range, client,
+   work)?" A weekly invoice usually has several. Don't fill Wave from one block
+   without that confirmation.
 1. Parse each block. Compute hours from time range (12pm-1pm = 1; 1:30-3 = 1.5).
 2. Group blocks with the same client AND same work into one line item, summing hours.
 3. If any block lacks client, work description, or a clear time range, ask the
