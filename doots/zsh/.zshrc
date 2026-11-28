@@ -135,6 +135,7 @@ alias ll='ls -lah'
 alias box='cd ~/box'
 alias dev='cd ~/projects'
 alias notes='$EDITOR ~/notes'
+alias hours='$EDITOR ~/notes/brother-agency/hours.md'
 
 
 alias t='tmux'
