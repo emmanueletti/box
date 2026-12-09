@@ -91,10 +91,40 @@ td() {
   tmux attach -t "$name" 2>/dev/null || tmux new -s "$name" -c "$PWD"
 }
 
-tkill() {
-  local session="${1:-$(tmux list-sessions -F '#S' | fzf --prompt='kill tmux session> ')}"
-  [[ -n $session ]] || return 0
-  tmux kill-session -t "$session"
+tks() {
+  if [[ -n $1 ]]; then
+    tmux kill-session -t "$1"
+    return
+  fi
+  if [[ -n $TMUX ]]; then
+    tmux choose-tree -s 'kill-session -t "%%"'
+  else
+    tmux attach \; choose-tree -s 'kill-session -t "%%"'
+  fi
+}
+
+tka() {
+  read -q "?Kill the tmux server and every session? [y/N] " || { echo; return 1 }
+  echo
+  tmux kill-server
+}
+
+tko() {
+  read -q "?Kill every tmux session except the current one? [y/N] " || { echo; return 1 }
+  echo
+  tmux kill-session -a
+}
+
+ta() {
+  if [[ -n $1 ]]; then
+    tmux new -A -s "$1"
+    return
+  fi
+  if [[ -n $TMUX ]]; then
+    tmux choose-tree -s
+  else
+    tmux attach \; choose-tree -s
+  fi
 }
 
 # cd into the dir lf quit on
