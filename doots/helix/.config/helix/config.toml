@@ -38,7 +38,7 @@ left = ["mode", "spinner", "version-control", "file-name", "file-modification-in
 center = ["diagnostics"]
 
 [editor.soft-wrap]
-enable = true
+enable = false
 wrap-at-text-width = true
 
 [editor.whitespace]
@@ -155,6 +155,9 @@ r = ':echo %sh{ruby ~/.config/helix/scripts/rails-action-to-route.rb %{buffer_na
 e = ':pipe ruby ~/.config/helix/scripts/rails-extract-partial.rb %{buffer_name}'
 d = ':echo %sh{echo "${PWD##*/}/%{buffer_name}"}'
 w = ':pipe fmt -w 80'
+# -o /dev/null: building a single main package otherwise drops a binary in its dir.
+# || true: :sh hides output on non-zero exit.
+b = ':sh cd "$(dirname %{buffer_name})" && go build -o /dev/null . 2>&1 && echo "build ok" || true'
 
 [keys.select.space.x]
 e = ':pipe ruby ~/.config/helix/scripts/rails-extract-partial.rb %{buffer_name}'
