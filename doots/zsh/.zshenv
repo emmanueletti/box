@@ -5,6 +5,7 @@ export VISUAL="hx"
 export PAGER="less -R"
 export LESS="-FRXi"
 export MANWIDTH=80
+export LC_COLLATE=C   
 export LESS_TERMCAP_md=$'\e[1;36m'
 export LESS_TERMCAP_me=$'\e[0m'
 export LESS_TERMCAP_us=$'\e[4;32m'

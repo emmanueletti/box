@@ -135,6 +135,8 @@ alias ll='ls -lah'
 alias box='cd ~/box'
 alias dev='cd ~/projects'
 alias notes='$EDITOR ~/notes'
+alias gos='cd ~/scratch/go && $EDITOR main.go'
+alias gosr='(cd ~/scratch/go && go run .)'
 alias hrs='$EDITOR ~/notes/brother-agency/hours.md'
 
 
