@@ -95,26 +95,6 @@ dim_green=$'\033[2;32m'
 dim_red=$'\033[2;31m'
 reset=$'\033[0m'
 
-# ---- Caveman mode badge -------------------------------------------------
-# Mirrors caveman-statusline.sh: read the mode flag safely (refuse symlinks,
-# cap length, whitelist) and render an orange badge.
-caveman=""
-FLAG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.caveman-active"
-if [ -f "$FLAG" ] && [ ! -L "$FLAG" ]; then
-  MODE=$(head -c 64 "$FLAG" 2>/dev/null | tr -d '\n\r' | tr '[:upper:]' '[:lower:]')
-  MODE=$(printf '%s' "$MODE" | tr -cd 'a-z0-9-')
-  case "$MODE" in
-    off|lite|full|ultra|wenyan-lite|wenyan|wenyan-full|wenyan-ultra|commit|review|compress)
-      if [ -z "$MODE" ] || [ "$MODE" = "full" ]; then
-        caveman=$'\033[38;5;172m[CAVEMAN]\033[0m'
-      else
-        SUFFIX=$(printf '%s' "$MODE" | tr '[:lower:]' '[:upper:]')
-        caveman=$(printf '\033[38;5;172m[CAVEMAN:%s]\033[0m' "$SUFFIX")
-      fi
-      ;;
-  esac
-fi
-
 # ---- Output -------------------------------------------------------------
 dim=$'\033[2m'
 
@@ -127,9 +107,7 @@ git_seg="${blue}${display_path}${reset}"
 [ -n "$branch" ] && git_seg="${git_seg} ${dim_green}(${branch})${reset}"
 [ -n "$status_str" ] && git_seg="${git_seg} ${dim_red}[${status_str}]${reset}"
 
-out=""
-[ -n "$caveman" ] && out="${caveman} "
-out="${out}${git_seg}"
+out="${git_seg}"
 [ -n "$model_info" ] && out="${out} ${sep} ${dim}${model_info}${reset}"
 if [ -n "$added" ] || [ -n "$removed" ]; then
   out="${out} ${sep} ${green}+${added:-0}${reset} ${red}-${removed:-0}${reset}"
