@@ -2,7 +2,7 @@
 go = "latest"
 node = "latest"
 python = "latest"
-ruby = "latest"
+ruby = "4.0.10"
 rust = "latest"
 uv = "latest"
 
@@ -29,6 +29,10 @@ marksman = "latest"
 resvg = "latest"
 stripe = "latest"
 "github:render-oss/cli" = { version = "latest", bin = "render" }
+"go:golang.org/x/tools/gopls" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
+golangci-lint = "latest"
+"go:github.com/nametake/golangci-lint-langserver" = "latest"
 
 [settings]
 prefer_offline = true
