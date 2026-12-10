@@ -40,6 +40,8 @@ gtk-single-instance = detect
 
 # Keybindings
 keybind = ctrl+l=clear_screen
+# Send Alt+D: Claude Code's prompt has no Ctrl+Delete, and zsh maps both to kill-word.
+keybind = ctrl+delete=esc:d
 keybind = performable:ctrl+c=copy_to_clipboard
 keybind = performable:ctrl+v=paste_from_clipboard
 
