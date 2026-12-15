@@ -116,15 +116,15 @@ tko() {
 }
 
 ta() {
-  if [[ -n $1 ]]; then
-    tmux new -A -s "$1"
-    return
-  fi
   if [[ -n $TMUX ]]; then
     tmux choose-tree -s
   else
     tmux attach \; choose-tree -s
   fi
+}
+
+tnew() {
+  ~/.config/tmux/scripts/sessionizer.sh "${1:-$PWD}"
 }
 
 # cd into the dir lf quit on
