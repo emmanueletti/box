@@ -173,7 +173,7 @@ alias hrs='$EDITOR ~/notes/brother-agency/hours.md'
 alias t='tmux'
 alias tls='tmux ls'
 
-alias cx='claude --chrome --permission-mode auto'
+alias hh='claude --chrome --permission-mode auto'
 alias lg='lazygit'
 alias ts='tailscale'
 alias foot-dark='pkill -x -USR1 -u $USER foot'
