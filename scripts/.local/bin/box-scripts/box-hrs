@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# Brother agency hours timer. Edits ~/notes/brother-agency/hours.md, which the
+# weekly-invoice skill reads, so the entry format must not drift.
+set -euo pipefail
+
+FILE=${HRS_FILE:-$HOME/notes/brother-agency/hours.md}
+
+die() { echo "hrs: $*" >&2; exit 1; }
+
+usage() {
+  cat <<USAGE
+usage: hrs                          open hours.md in \$EDITOR
+       hrs start [-c client] [-w work] [-a time]
+       hrs stop  [-a time]
+       hrs status
+Missing start fields are asked for interactively. -a overrides the clock
+(12pm, 1:30pm, 13:30). stop rounds the clock up to the next half hour; a
+time given with -a is used as is.
+USAGE
+}
+
+# Line number of the first "## Invoiced" heading, or 0 when there is none.
+invoiced_line() { awk '/^## Invoiced/ { print NR; exit } END { if (!NR) print 0 }' "$FILE" | head -1; }
+
+fmt_time() {
+  local t
+  t=$(date -d "$1" '+%-I:%M%P' 2>/dev/null) || die "can't read time '$1'"
+  echo "${t/:00/}"
+}
+
+# Open entry heading line number (heading ends in "-"), above Invoiced sections.
+open_line() {
+  local limit
+  limit=$(invoiced_line)
+  { grep -nE "^[a-z]{3} [0-9]{1,2}, .*-\$" "$FILE" || true; } | cut -d: -f1 |
+    while read -r n; do
+      if [ "$limit" -eq 0 ] || [ "$n" -lt "$limit" ]; then echo "$n"; fi
+    done
+}
+
+minutes_between() { # "dec 15" "12pm" "1:30pm"
+  local s e
+  s=$(date -d "$1 $2" +%s) && e=$(date -d "$1 $3" +%s) || return 1
+  echo $(( (e - s) / 60 ))
+}
+
+human() { printf '%dh%02dm' $(( $1 / 60 )) $(( $1 % 60 )); }
+
+pick() { # label; candidates on stdin. Answer is a number from the list or new text.
+  local label=$1 items=() line i=1 ans
+  while IFS= read -r line; do [ -n "$line" ] && items+=("$line"); done
+  for line in "${items[@]}"; do printf '  %d) %s\n' "$i" "$line" >&2; i=$((i + 1)); done
+  read -r -p "$label (number or new): " ans </dev/tty
+  if [[ $ans =~ ^[0-9]+$ ]] && [ "$ans" -ge 1 ] && [ "$ans" -le "${#items[@]}" ]; then
+    ans=${items[$((ans - 1))]}
+  fi
+  printf '%s' "$ans" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
+}
+
+cmd_start() {
+  local client="" work="" at=""
+  while getopts "c:w:a:" o; do
+    case $o in c) client=$OPTARG ;; w) work=$OPTARG ;; a) at=$OPTARG ;; *) usage; exit 1 ;; esac
+  done
+  [ -n "$(open_line)" ] && die "a timer is already running; run 'hrs stop' first"
+
+  local interactive=0
+  [ -t 0 ] && [ -t 1 ] && interactive=1
+  if [ -z "$client" ]; then
+    [ $interactive -eq 1 ] || die "need -c client (not a terminal)"
+    client=$(grep -h '^- client:' "$FILE" | sed 's/^- client: *//' | sort | uniq -c | sort -rn | sed 's/^ *[0-9]* //' | pick client)
+  fi
+  if [ -z "$work" ]; then
+    [ $interactive -eq 1 ] || die "need -w work (not a terminal)"
+    # Offer past work for this client so wording stays identical and invoice lines group.
+    work=$(awk -v c="$client" '/^- client:/ { sub(/^- client: */, ""); cur = $0 } /^- work:/ { sub(/^- work: */, ""); if (cur == c) print }' "$FILE" | sort -u | pick work)
+  fi
+  [ -n "$client" ] && [ -n "$work" ] || die "client and work are required"
+
+  local day start
+  day=$(date '+%b %-d' | tr '[:upper:]' '[:lower:]')
+  start=$(fmt_time "${at:-now}")
+
+  local block heading
+  heading="$day, $start-"
+  block=$(printf '%s\n\n- client: %s\n- work: %s\n\n' "$heading" "$client" "$work")
+
+  local limit tmp
+  limit=$(invoiced_line)
+  tmp=$(mktemp)
+  if [ "$limit" -eq 0 ]; then
+    { cat "$FILE"; printf '\n%s\n' "$block"; } > "$tmp"
+  else
+    awk -v n="$limit" -v b="$block" 'NR == n { printf "%s\n\n", b } { print }' "$FILE" > "$tmp"
+  fi
+  cat "$tmp" > "$FILE"; rm -f "$tmp"
+  echo "started $start  $client / $work"
+}
+
+cmd_stop() {
+  local at=""
+  while getopts "a:" o; do case $o in a) at=$OPTARG ;; *) usage; exit 1 ;; esac; done
+  local lines n
+  lines=$(open_line || true)
+  [ -n "$lines" ] || die "no running timer"
+  [ "$(echo "$lines" | wc -l)" -eq 1 ] || die "more than one open entry in $FILE; fix by hand"
+  n=$lines
+
+  local heading day start end mins
+  heading=$(sed -n "${n}p" "$FILE")
+  day=${heading%%,*}
+  start=${heading#*, }; start=${start%-}
+  if [ -z "$at" ]; then
+    local now
+    now=$(date +%s)
+    at="@$(( (now + 1799) / 1800 * 1800 ))"
+  fi
+  end=$(fmt_time "$at")
+  mins=$(minutes_between "$day" "$start" "$end") || die "can't compute duration"
+  [ "$mins" -gt 0 ] || die "end $end is not after start $start"
+
+  sed -i "${n}s/-\$/-$end/" "$FILE"
+  echo "stopped $end  $(human "$mins")  $(sed -n "$((n + 2))p;$((n + 3))p" "$FILE" | sed 's/^- [a-z]*: //' | paste -sd'/' | sed 's#/# / #')"
+}
+
+cmd_status() {
+  local limit n heading day range s e total=0 m
+  limit=$(invoiced_line)
+  n=$(open_line | head -1 || true)
+  if [ -n "$n" ]; then
+    heading=$(sed -n "${n}p" "$FILE")
+    day=${heading%%,*}; s=${heading#*, }; s=${s%-}
+    m=$(minutes_between "$day" "$s" "$(date '+%-I:%M%P')" || echo 0)
+    echo "running since $s ($(human "$m"))  $(sed -n "$((n + 2))p" "$FILE" | sed 's/^- client: *//') / $(sed -n "$((n + 3))p" "$FILE" | sed 's/^- work: *//')"
+  else
+    echo "no timer running"
+  fi
+  while IFS=: read -r ln text; do
+    [ "$limit" -eq 0 ] || [ "$ln" -lt "$limit" ] || continue
+    day=${text%%,*}; range=${text#*, }
+    s=${range%-*}; e=${range#*-}
+    [ -n "$e" ] || continue
+    m=$(minutes_between "$day" "$s" "$e" || echo 0)
+    total=$(( total + m ))
+  done < <(grep -nE '^[a-z]{3} [0-9]{1,2}, ' "$FILE")
+  echo "un-invoiced: $(human "$total")"
+}
+
+case "${1:-}" in
+  "") exec ${EDITOR:-vi} "$FILE" ;;
+  start) shift; cmd_start "$@" ;;
+  stop) shift; cmd_stop "$@" ;;
+  status) cmd_status ;;
+  -h|--help|help) usage ;;
+  *) usage; exit 1 ;;
+esac
