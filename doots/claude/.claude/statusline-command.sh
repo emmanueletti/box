@@ -1,116 +1,28 @@
 #!/usr/bin/env bash
-# Claude Code status line — mirrors the zsh prompt in ~/.zshrc:
-#   last 3 path components in blue, (branch) in green, dirty marker in yellow
+# Claude Code status line: dir, branch (* if dirty), model, context used.
 
-input=$(cat)
-cwd=$(echo "$input" | jq -r '.cwd')
+IFS=$'\t' read -r cwd model effort used < <(jq -r '[.cwd, .model.display_name // "", (.effort.level // .effort // ""), .context_window.used_percentage // ""] | @tsv')
+[[ -z $effort ]] && effort=$(jq -r '.effortLevel // empty' ~/.claude/settings.json 2>/dev/null)
 
-# ---- Model + context window ----------------------------------------------
-model_name=$(echo "$input" | jq -r '.model.display_name // empty')
-effort_level=$(echo "$input" | jq -r '.effort.level // empty')
+out=$'\033[34m'"${cwd##*/}"$'\033[0m'
 
-used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
-if [ -z "$used_pct" ]; then
-  total_input=$(echo "$input" | jq -r '.context_window.total_input_tokens // empty')
-  window_size=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
-  if [ -n "$total_input" ] && [ -n "$window_size" ] && [ "$window_size" != "0" ]; then
-    used_pct=$(awk -v t="$total_input" -v w="$window_size" 'BEGIN { printf "%.0f", (t / w) * 100 }')
-  fi
+if branch=$(git -C "$cwd" --no-optional-locks branch --show-current 2>/dev/null) && [[ -n $branch ]]; then
+  [[ -n $(git -C "$cwd" --no-optional-locks status --porcelain 2>/dev/null) ]] && branch+="*"
+  out+=" $branch"
 fi
 
-ctx_bar=""
-if [ -n "$used_pct" ]; then
-  used_pct=$(awk -v p="$used_pct" 'BEGIN { printf "%.0f", p }')
-  _filled=$(awk -v p="$used_pct" 'BEGIN { n = int((p / 100) * 10 + 0.5); if (n > 10) n = 10; if (n < 0) n = 0; print n }')
-  _empty=$((10 - _filled))
-  _bar=""
-  for ((i = 0; i < _filled; i++)); do _bar="${_bar}█"; done
-  for ((i = 0; i < _empty; i++)); do _bar="${_bar}░"; done
-  if [ "$used_pct" -ge 90 ] 2>/dev/null; then
-    _bar_color=$'\033[31m'
-  elif [ "$used_pct" -ge 70 ] 2>/dev/null; then
-    _bar_color=$'\033[33m'
+[[ -n $model ]] && out+=" · $model${effort:+ ($effort)}"
+
+if [[ -n $used ]]; then
+  used=${used%.*}
+  if (( used >= 90 )); then
+    used=$'\033[31m'"${used}%"$'\033[0m'
+  elif (( used >= 70 )); then
+    used=$'\033[33m'"${used}%"$'\033[0m'
   else
-    _bar_color=$'\033[32m'
+    used="${used}%"
   fi
-  _rst=$'\033[0m'
-  ctx_bar="${_bar_color}${_bar}${_rst} ${used_pct}%"
+  out+=" · $used"
 fi
 
-model_info=""
-if [ -n "$model_name" ]; then
-  model_info="🤖 $model_name"
-  [ -n "$effort_level" ] && model_info="${model_info} (${effort_level})"
-  [ -n "$ctx_bar" ] && model_info="${model_info} ${ctx_bar}"
-fi
-
-# ---- Diff lines added/removed this session -------------------------------
-added=$(echo "$input" | jq -r '.cost.total_lines_added // empty')
-removed=$(echo "$input" | jq -r '.cost.total_lines_removed // empty')
-
-# ---- Path ---------------------------------------------------------------
-# Resolve path relative to git repo root's parent (keeps repo dir name),
-# then truncate to the last 3 components — same as the zsh prompt's %3~.
-
-git_root=$(git -C "$cwd" --no-optional-locks rev-parse --show-toplevel 2>/dev/null)
-
-if [ -n "$git_root" ]; then
-  parent=$(dirname "$git_root")
-  rel="${cwd#${parent}/}"
-else
-  rel="${cwd/#$HOME/~}"
-fi
-
-IFS='/' read -ra _parts <<< "$rel"
-_count=${#_parts[@]}
-if [ "$_count" -gt 3 ]; then
-  display_path="${_parts[$((_count-3))]}/${_parts[$((_count-2))]}/${_parts[$((_count-1))]}"
-else
-  display_path="$rel"
-fi
-
-# ---- Git branch ---------------------------------------------------------
-branch=$(git -C "$cwd" --no-optional-locks branch --show-current 2>/dev/null)
-
-# ---- Git status ---------------------------------------------------------
-status_str=""
-if [ -n "$branch" ]; then
-  porcelain=$(git -C "$cwd" --no-optional-locks status --porcelain 2>/dev/null)
-  if [ -n "$porcelain" ]; then
-    echo "$porcelain" | grep -qvE '^(\?\?|!!)' && status_str="${status_str}!"
-    echo "$porcelain" | grep -q '^??' && status_str="${status_str}?"
-  fi
-  ab=$(git -C "$cwd" --no-optional-locks rev-list --count --left-right "@{upstream}...HEAD" 2>/dev/null)
-  if [ -n "$ab" ]; then
-    _behind=$(echo "$ab" | cut -f1)
-    _ahead=$(echo "$ab" | cut -f2)
-    [ "$_behind" -gt 0 ] && status_str="${status_str}⇣${_behind}"
-    [ "$_ahead" -gt 0 ] && status_str="${status_str}⇡${_ahead}"
-  fi
-fi
-
-# ---- Colors (match the zsh prompt) --------------------------------------
-blue=$'\033[34m'
-dim_green=$'\033[2;32m'
-dim_red=$'\033[2;31m'
-reset=$'\033[0m'
-
-# ---- Output -------------------------------------------------------------
-dim=$'\033[2m'
-
-green=$'\033[32m'
-red=$'\033[31m'
-sep=$'\033[38;5;236m│\033[0m'
-
-# git section
-git_seg="${blue}${display_path}${reset}"
-[ -n "$branch" ] && git_seg="${git_seg} ${dim_green}(${branch})${reset}"
-[ -n "$status_str" ] && git_seg="${git_seg} ${dim_red}[${status_str}]${reset}"
-
-out="${git_seg}"
-[ -n "$model_info" ] && out="${out} ${sep} ${dim}${model_info}${reset}"
-if [ -n "$added" ] || [ -n "$removed" ]; then
-  out="${out} ${sep} ${green}+${added:-0}${reset} ${red}-${removed:-0}${reset}"
-fi
-
-printf "%s\n" "$out"
+printf '%s\n' "$out"
