@@ -146,6 +146,15 @@ Resume() {
 zle -N Resume
 bindkey "^Z" Resume
 
+# `ai` opens in ~/notes on sonnet; `ai <path>` opens there on the default model.
+ai() (
+  if (( $# )); then
+    cd -- "$1" && claude --chrome --permission-mode auto
+  else
+    cd ~/notes && claude --chrome --permission-mode auto --model sonnet
+  fi
+)
+
 # =========================================================
 # ALIASES
 # =========================================================
@@ -173,7 +182,6 @@ alias hrs='$EDITOR ~/notes/brother-agency/hours.md'
 alias t='tmux'
 alias tls='tmux ls'
 
-alias hh='claude --chrome --permission-mode auto'
 alias lg='lazygit'
 alias ts='tailscale'
 alias foot-dark='pkill -x -USR1 -u $USER foot'
