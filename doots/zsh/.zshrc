@@ -86,20 +86,15 @@ galias() { alias | grep "$@" }
 
 glog() { git log --oneline --decorate --color --graph -${1:-10} }
 
-td() {
-  local name="${1:-${PWD:t}}"
-  tmux attach -t "$name" 2>/dev/null || tmux new -s "$name" -c "$PWD"
-}
-
 tks() {
   if [[ -n $1 ]]; then
     tmux kill-session -t "$1"
     return
   fi
   if [[ -n $TMUX ]]; then
-    tmux choose-tree -s 'kill-session -t "%%"'
+    tmux choose-tree -s 'confirm-before -p "Kill session %%? (y/n)" "kill-session -t \"%%\""'
   else
-    tmux attach \; choose-tree -s 'kill-session -t "%%"'
+    tmux attach \; choose-tree -s 'confirm-before -p "Kill session %%? (y/n)" "kill-session -t \"%%\""'
   fi
 }
 
@@ -176,7 +171,7 @@ alias dev='cd ~/projects'
 alias notes='$EDITOR ~/notes'
 alias gos='cd ~/scratch/go && $EDITOR main.go'
 alias gosr='(cd ~/scratch/go && go run .)'
-alias hrs='$EDITOR ~/notes/brother-agency/hours.md'
+alias hrs='box-hrs'
 
 
 alias t='tmux'
@@ -289,16 +284,18 @@ zstyle ':vcs_info:git*+set-message:*' hooks git-status
       misc='%F{yellow}*%f'
     fi
   done
-  if (( ahead > 0 && behind > 0 )); then
-    misc+='%F{red}⇕%f'
-  elif (( ahead > 0 )); then
-    misc+='%F{cyan}⇡%f'
-  elif (( behind > 0 )); then
-    misc+='%F{cyan}⇣%f'
-  fi
+  (( ahead > 0 )) && misc+="%F{cyan}⇡${ahead}%f"
+  (( behind > 0 )) && misc+="%F{cyan}⇣${behind}%f"
   hook_com[misc]=$misc
 }
 precmd_functions+=(vcs_info)
+
+# Charm TUIs (render, gh dash) can't ask tmux for the background colour and assume dark.
+_sync_colorfgbg() {
+  [[ $(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) == *dark* ]] \
+    && export COLORFGBG='15;0' || export COLORFGBG='0;15'
+}
+(( $+commands[gsettings] )) && precmd_functions+=(_sync_colorfgbg)
 
 [[ -n $SSH_CONNECTION ]] && prompt_host='%B%F{red}ssh:%m%f%b '
 PROMPT='${prompt_host}%B%F{blue}%3~%f%b ${vcs_info_msg_0_}%(?.%F{green}.%F{red})❯%f '
