@@ -1,5 +1,12 @@
+# Sections:
+#   [1] CORE        keys, options, history
+#   [2] COMPLETION  compinit and the _zcache helper (used by [5])
+#   [3] FUNCTIONS
+#   [4] ALIASES     shell, navigation, tmux, tools, git, docker, github, ruby, mise, rust
+#   [5] INIT        prompt, mise, zoxide, plugins (syntax highlighting must stay last)
+
 # =========================================================
-# CORE
+# [1] CORE
 # =========================================================
 
 bindkey -e
@@ -36,7 +43,7 @@ SAVEHIST=100000
 HISTFILE=~/.zsh_history
 
 # =========================================================
-# COMPLETION
+# [2] COMPLETION
 # =========================================================
 
 # keep the dump out of $HOME, in the XDG cache dir
@@ -56,6 +63,8 @@ _zcache() {
   [[ -s $out ]] && source "$out"
 }
 
+# cargo's completion ships inside the toolchain; compinit picks it up from fpath
+fpath=(~/.rustup/toolchains/*/share/zsh/site-functions(N[-1]) $fpath)
 autoload -Uz compinit
 _zdump="$_zcache_dir/zcompdump"
 # full rebuild at most once a day; -C reuses the dump (24 ms vs 507 ms)
@@ -75,9 +84,10 @@ zstyle ':completion:*' matcher-list \
 
 export FZF_DEFAULT_OPTS="--height=60% --layout=reverse --border --info=inline"
 _zcache fzf fzf --zsh
+_zcache rustup rustup completions zsh
 
 # =========================================================
-# FUNCTIONS
+# [3] FUNCTIONS
 # =========================================================
 
 mkcd() { mkdir -p "$1" && cd "$1" }
@@ -151,15 +161,17 @@ ai() (
 )
 
 # =========================================================
-# ALIASES
+# [4] ALIASES
 # =========================================================
 
+# shell and dotfiles
 alias shconfig='$EDITOR ~/.zshrc'
-alias dootsconfig='$EDITOR ~/box/doots'
+alias doots='$EDITOR ~/box/doots'
 alias reload='exec $SHELL'
 alias c='clear'
 alias x='exit'
 
+# navigation
 alias ..='cd ..'
 alias ...='cd ../..'
 
@@ -173,15 +185,17 @@ alias gos='cd ~/scratch/go && $EDITOR main.go'
 alias gosr='(cd ~/scratch/go && go run .)'
 alias hrs='box-hrs'
 
-
+# tmux
 alias t='tmux'
 alias tls='tmux ls'
 
+# tools
 alias lg='lazygit'
 alias ts='tailscale'
 alias foot-dark='pkill -x -USR1 -u $USER foot'
 alias foot-light='pkill -x -USR2 -u $USER foot'
 
+# git
 alias ga='git add'
 alias gs='git status -sb'
 alias gaa='git add --all'
@@ -214,6 +228,7 @@ alias grim='git rebase -i main'
 alias grc='git rebase --continue'
 alias gclean='git branch --merged | grep -v "\*\|main\|master\|develop" | xargs -r git branch -d'
 
+# docker
 alias dps='docker ps -a'
 alias drm='docker rm'
 alias drmf='docker rm -f'
@@ -229,12 +244,14 @@ alias websh='docker compose exec web bash'
 alias dbsh='docker compose exec db bash'
 alias dprune='docker system prune -af --volumes'
 
+# github
 alias prc='gh pr create -w'
 alias prv='gh pr view -w'
 alias repo='gh repo view -w'
 
-alias be="bundle exec"
-alias bu="bundle update"
+# ruby and rails
+alias be='bundle exec'
+alias bu='bundle update'
 alias bo='bundle outdated --only-explicit'
 alias bi='bundle install'
 
@@ -253,10 +270,11 @@ alias rts='bin/rails test:system'
 alias rgm='bin/rails g migration'
 alias rcred='bin/rails credentials:edit'
 
+# formatting and node
 alias hf='herb-format'
-
 alias nr='npm run'
 
+# mise
 alias mi='mise install'
 alias mls='mise ls'
 alias mo='mise outdated'
@@ -264,8 +282,11 @@ alias mx='mise exec'
 alias mrun='mise run'
 alias mup='mise update && mise prune'
 
+# rust
+alias rustb='rustup doc --book'
+
 # =========================================================
-# INIT
+# [5] INIT
 # =========================================================
 
 autoload -Uz vcs_info
@@ -303,6 +324,9 @@ PROMPT='${prompt_host}%B%F{blue}%3~%f%b ${vcs_info_msg_0_}%(?.%F{green}.%F{red})
 # mise
 (( $+commands[mise] )) && _zcache mise mise activate zsh
 
+# zoxide
+(( $+commands[zoxide] )) && _zcache zoxide zoxide init --cmd cd zsh
+
 # The plugin files ship with the packages, in a different place per platform.
 if [[ $OSTYPE == darwin* ]]; then
   _plugins=$HOMEBREW_PREFIX/share   # macOS (intel: /usr/local, silicon: /opt/homebrew)
@@ -323,9 +347,6 @@ if [[ -r $_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
 fi
 
 unset _plugins
-
-# zoxide
-(( $+commands[zoxide] )) && _zcache zoxide zoxide init --cmd cd zsh
 
 unset _zcache_dir
 unfunction _zcache
