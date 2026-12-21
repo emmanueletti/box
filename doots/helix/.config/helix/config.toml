@@ -128,21 +128,13 @@ right = "goto_line_end"
 
 # space t = toggles
 [keys.normal.space.t]
-a = ":theme dark_plus"
-b = ":theme solarized_light"
 w = ":toggle soft-wrap.enable"
 r = ":toggle line-number relative absolute"
 g = ":toggle indent-guides.render"
 f = ":toggle auto-format"
-c = ":toggle auto-completion"
-h = ":toggle lsp.display-inlay-hints"
+c = ":toggle auto-completion" # completion popup on/off (Ctrl-x still opens it by hand)
 d = ":toggle inline-diagnostics.cursor-line hint disable"
 m = ":toggle whitespace.render.newline none all"
-z = [
-  ":toggle auto-completion",
-  ":toggle lsp.display-inlay-hints",
-  ":toggle inline-diagnostics.cursor-line hint disable",
-]
 
 # space x = execute scripts
 [keys.normal.space.x]

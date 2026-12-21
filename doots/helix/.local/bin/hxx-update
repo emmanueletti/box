@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Update the nightly Helix in ~/src/helix: pull, rebuild, refresh grammars.
+set -euo pipefail
+
+repo="$HOME/src/helix"
+cd "$repo"
+
+old="$(git rev-parse HEAD)"
+git pull --ff-only
+git log --oneline "$old..HEAD"
+
+cargo build --release --locked -p helix-term
+
+# Queries must match the grammars they were written for.
+export HELIX_RUNTIME="$repo/runtime"
+./target/release/hx --grammar fetch
+./target/release/hx --grammar build
+
+hxx --version

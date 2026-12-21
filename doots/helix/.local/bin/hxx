@@ -1,0 +1,6 @@
+#!/bin/sh
+# Nightly Helix built from ~/src/helix. The system `hx` stays untouched.
+# HELIX_RUNTIME is required: the binary would otherwise look for the distro's runtime.
+export HELIX_RUNTIME="$HOME/src/helix/runtime"
+# -c: nightly-only keys live in config-nightly.toml, since the system hx rejects unknown keys.
+exec "$HOME/src/helix/target/release/hx" -c "$HOME/.config/helix/config-nightly.toml" "$@"

@@ -1,0 +1,167 @@
+# TODO: once plugin system is finished, add the following plugins
+# https://github.com/thomasschafer/scooter.hx
+
+
+[editor]
+true-color = true
+bufferline = "multiple"
+color-modes = true
+end-of-line-diagnostics = "disable"
+cursorline = true
+mouse-yank-register = "+"
+rainbow-brackets = true
+gutters = ["diagnostics", "spacer", "line-numbers", "spacer", "diff"]
+
+[editor.auto-save]
+focus-lost = true
+after-delay.enable = true
+after-delay.timeout = 500
+
+[editor.file-picker]
+hidden = false
+
+[editor.inline-diagnostics]
+cursor-line = "hint"
+
+[editor.cursor-shape]
+insert = "bar"
+select = "underline"
+
+[editor.lsp]
+display-messages = true
+display-inlay-hints = true
+auto-document-highlight = true
+
+[editor.statusline]
+left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator"]
+center = ["diagnostics"]
+right = ["code-action-hint", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
+
+[editor.buffer-picker]
+start-position = "previous"
+
+[editor.soft-wrap]
+wrap-at-text-width = true
+
+[editor.whitespace]
+render = { newline = "none" }
+characters = { newline = "¬" }
+
+[keys.normal]
+esc = "collapse_selection"
+home = "goto_first_nonwhitespace"
+"^" = "extend_to_first_nonwhitespace"
+"$" = "extend_to_line_end"
+ret = "goto_word"
+x = "select_line_below"
+X = "select_line_above"
+V = ["goto_first_nonwhitespace", "extend_to_line_end"]
+a = ["append_mode", "collapse_selection"]
+D = "delete_selection_noyank" # A-d is the default for this
+
+C-left = "move_prev_word_start"
+C-right = "move_next_word_start"
+C-del = "delete_word_forward"
+C-backspace = "delete_word_backward"
+
+S-down = [
+  "extend_to_line_bounds",
+  "delete_selection",
+  "paste_after",
+  "select_mode",
+  "goto_line_start",
+  "normal_mode",
+]
+S-up = [
+  "extend_to_line_bounds",
+  "delete_selection",
+  "move_line_up",
+  "paste_before",
+  "flip_selections",
+]
+
+S-left = "goto_previous_buffer"
+S-right = "goto_next_buffer"
+C-S-left = "jump_view_left"
+C-S-right = "jump_view_right"
+C-S-up = "jump_view_up"
+C-S-down = "jump_view_down"
+
+A-w = ":buffer-close"
+A-q = ":quit"
+C-r = ":reload-all"
+C-s = ":write"
+
+"C-/" = ["toggle_comments"]
+"C-`" = "switch_case"
+C-j = "save_selection"
+S-z = ":toggle gutters.line-numbers.min-width 3 40 95" # cycle gutter width
+
+C-n = ':sh box-clipboard-copy %{buffer_name}'
+
+[keys.normal.space]
+space = "command_palette"
+l = "file_picker_in_current_buffer_directory"
+f = "file_picker_in_current_directory"
+F = "file_picker"
+
+[keys.normal.g]
+left = "goto_first_nonwhitespace"
+right = "goto_line_end"
+
+[keys.insert]
+j = { j = "normal_mode" }
+C-del = "delete_word_forward"
+C-backspace = "delete_word_backward"
+C-left = "move_prev_word_start"
+C-right = "move_next_word_start"
+
+[keys.select]
+x = "select_line_below"
+X = "select_line_above"
+"^" = "extend_to_first_nonwhitespace"
+"C-/" = ["toggle_comments"]
+
+[keys.select.g]
+left = "goto_first_nonwhitespace"
+right = "goto_line_end"
+
+# space t = toggles
+[keys.normal.space.t]
+w = ":toggle soft-wrap.enable"
+r = ":toggle line-number relative absolute"
+g = ":toggle indent-guides.render"
+f = ":toggle auto-format"
+c = ":toggle auto-completion" # completion popup on/off (Ctrl-x still opens it by hand)
+d = ":toggle inline-diagnostics.cursor-line hint disable"
+m = ":toggle whitespace.render.newline none all"
+
+# space x = execute scripts
+[keys.normal.space.x]
+f = ':open %sh{~/.config/helix/scripts/rails-file-to-test.sh %{buffer_name}}'
+p = ':open %sh{ruby ~/.config/helix/scripts/rails-render-to-partial.rb %{buffer_name} %{cursor_line}}'
+i = ':open %sh{ruby ~/.config/helix/scripts/rails-i18n-key-to-entry.rb %{buffer_name} %{cursor_line}}'
+t = [":buffer-close! tmp/helix_test.log", ':vsplit %sh{ruby ~/.config/helix/scripts/rails-run-test-at-cursor.rb %{buffer_name} %{cursor_line}}']
+T = [":buffer-close! tmp/helix_test.log", ':vsplit %sh{~/.config/helix/scripts/rails-run-test-file.sh %{buffer_name}}']
+s = ':open %sh{ruby ~/.config/helix/scripts/rails-model-to-schema.rb %{buffer_name}}'
+j = ':open %sh{ruby ~/.config/helix/scripts/rails-view-to-stimulus.rb %{buffer_name} %{cursor_line}}'
+c = ':open %sh{ruby ~/.config/helix/scripts/rails-model-to-factory.rb %{buffer_name}}'
+r = ':echo %sh{ruby ~/.config/helix/scripts/rails-action-to-route.rb %{buffer_name} %{cursor_line}}'
+e = ':pipe ruby ~/.config/helix/scripts/rails-extract-partial.rb %{buffer_name}'
+d = ':echo %sh{echo "${PWD##*/}/%{buffer_name}"}'
+# -o /dev/null: building a single main package otherwise drops a binary in its dir.
+# || true: :sh hides output on non-zero exit.
+b = ':sh cd "$(dirname %{buffer_name})" && go build -o /dev/null . 2>&1 && echo "build ok" || true'
+
+[keys.select.space.x]
+e = ':pipe ruby ~/.config/helix/scripts/rails-extract-partial.rb %{buffer_name}'
+
+# Workspaces under itsusstudio are my own code; oss and client repos still prompt.
+[editor.workspace-trust]
+trusted = ["~/projects/itsusstudio/*"]
+
+# Picked from the terminal's dark/light mode (mode 2031).
+[theme]
+dark = "custom_terminal_base"
+light = "github_light"
+fallback = "custom_terminal_base"

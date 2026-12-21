@@ -1,0 +1,14 @@
+# MD013 line-length: reflow = rewrap prose to 80 cols (prettier's prose-wrap)
+[MD013]
+reflow = true
+
+# MD060 table-format: aligned = pad columns like prettier
+[MD060]
+enabled = true
+style = "aligned"
+
+# MD049 emphasis-style: _text_ not *text*
+[MD049]
+style = "underscore"
+
+# MD034 bare URLs: left on, so they get wrapped in <...>

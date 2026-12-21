@@ -10,8 +10,15 @@ args = ["-c", "exec ~/.config/helix/scripts/standard-lsp.sh"]
 command = "herb-language-server"
 args = ["--stdio"]
 
-[language-server.docker-language-server]
-command = "docker-language-server"
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
+# typescript 7 has no tsserver.js, so point at the pinned 5.9 install (see mise config).
+config = { tsserver = { path = "/home/emmanueletti/.local/share/mise/installs/npm-typescript/5.9/node_modules/typescript/lib/tsserver.js" } }
+
+[language-server.biome]
+command = "biome"
+args = ["lsp-proxy"]
 
 [language-server.hx-lsp]
 command = "hx-lsp"
@@ -24,8 +31,9 @@ args = ["--stdio"]
 command = "marksman"
 args = ["server"]
 
-[language-server.efm]
-command = "efm-langserver"
+[language-server.rumdl]
+command = "rumdl"
+args = ["server"]
 
 # Swift LSP. `xcrun` resolves sourcekit-lsp from the active toolchain
 # (works with Command Line Tools or full Xcode).
@@ -60,7 +68,7 @@ language-servers = ["docker-language-server"]
 
 [[language]]
 name = "javascript"
-language-servers = ["hx-lsp"]
+language-servers = ["typescript-language-server", "biome", "hx-lsp"]
 
 [[language]]
 name = "bash"
@@ -68,6 +76,5 @@ language-servers = ["hx-lsp"]
 
 [[language]]
 name = "markdown"
-language-servers = ["marksman", "efm", "hx-lsp"]
-formatter = { command = "prettier", args = ["--parser", "markdown", "--prose-wrap", "always", "--print-width", "80"] }
+language-servers = ["marksman", "rumdl", "hx-lsp"]
 auto-format = true

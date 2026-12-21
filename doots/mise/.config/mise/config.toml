@@ -17,13 +17,14 @@ cargo-binstall = "latest"
 "npm:@microsoft/compose-language-service" = "latest"
 "npm:@olrtg/emmet-language-server" = "latest"
 "npm:emmet" = "latest"
-"npm:markdownlint-cli2" = "latest"
-"npm:prettier" = "latest"
+"npm:typescript" = "5.9"
+"npm:@biomejs/biome" = "latest"
+"npm:typescript-language-server" = "latest"
 
-"github:mattn/efm-langserver" = "latest"
 "github:docker/docker-language-server" = { version = "latest", bin = "docker-language-server" }
 
 marksman = "latest"
+rumdl = "latest"
 
 "cargo:bacon" = "latest"
 "cargo:evcxr_repl" = "latest"
