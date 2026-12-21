@@ -1,10 +1,10 @@
 [language-server.ruby-lsp]
 command = "ruby-lsp"
-config = { formatter = "standard", addonSettings = { "Standard Ruby" = { enabled = false }, "RuboCop LSP Addon" = { enabled = false } } }
+config = { formatter = "none", addonSettings = { "Standard Ruby" = { enabled = false }, "RuboCop LSP Addon" = { enabled = false } } }
 
 [language-server.standard-ruby]
-command = "standardrb"
-args = ["--lsp"]
+command = "sh"
+args = ["-c", "exec ~/.config/helix/scripts/standard-lsp.sh"]
 
 [language-server.herb]
 command = "herb-language-server"
@@ -35,8 +35,9 @@ args = ["sourcekit-lsp"]
 
 [[language]]
 name = "ruby"
-language-servers = [{ name = "ruby-lsp", except-features = ["format"] }, "standard-ruby", "hx-lsp"]
+language-servers = ["ruby-lsp", "standard-ruby", "hx-lsp"]
 roots = ["Gemfile"]
+formatter = { command = "rubyfmt" }
 auto-format = true
 
 [[language]]

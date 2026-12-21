@@ -88,7 +88,7 @@ C-S-down = "jump_view_down"
 A-w = ":buffer-close"
 A-q = ":quit"
 C-r = ":reload-all"
-C-s = ":format"
+C-s = ":write"
 
 "C-/" = ["toggle_comments"]
 "C-`" = "switch_case"
@@ -120,6 +120,7 @@ C-right = "move_next_word_start"
 x = "select_line_below"
 X = "select_line_above"
 "^" = "extend_to_first_nonwhitespace"
+"C-/" = ["toggle_comments"]
 
 [keys.select.g]
 left = "goto_first_nonwhitespace"
