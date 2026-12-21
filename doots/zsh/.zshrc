@@ -317,16 +317,16 @@ _sync_colorfgbg() {
   [[ $(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) == *dark* ]] \
     && export COLORFGBG='15;0' || export COLORFGBG='0;15'
 }
-(( $+commands[gsettings] )) && precmd_functions+=(_sync_colorfgbg)
+command -v gsettings >/dev/null && precmd_functions+=(_sync_colorfgbg)
 
 [[ -n $SSH_CONNECTION ]] && prompt_host='%B%F{red}ssh:%m%f%b '
 PROMPT='${prompt_host}%B%F{blue}%3~%f%b ${vcs_info_msg_0_}%(?.%F{green}.%F{red})❯%f '
 
 # mise
-(( $+commands[mise] )) && _zcache mise mise activate zsh
+command -v mise >/dev/null && _zcache mise mise activate zsh
 
 # zoxide
-(( $+commands[zoxide] )) && _zcache zoxide zoxide init --cmd cd zsh
+command -v zoxide >/dev/null && _zcache zoxide zoxide init --cmd cd zsh
 
 # The plugin files ship with the packages, in a different place per platform.
 if [[ $OSTYPE == darwin* ]]; then
