@@ -14,8 +14,8 @@ usage: hrs                          open hours.md in \$EDITOR
        hrs stop  [-a time]
        hrs status
 Missing start fields are asked for interactively. -a overrides the clock
-(12pm, 1:30pm, 13:30). stop rounds the clock up to the next half hour; a
-time given with -a is used as is.
+(12pm, 1:30pm, 13:30). start rounds the clock down to the last half hour
+and stop rounds it up to the next; a time given with -a is used as is.
 USAGE
 }
 
@@ -41,6 +41,8 @@ open_line() {
 minutes_between() { # "dec 15" "12pm" "1:30pm"
   local s e
   s=$(date -d "$1 $2" +%s) && e=$(date -d "$1 $3" +%s) || return 1
+  # An end at or before the start ran past midnight (10pm-12am).
+  [ "$e" -le "$s" ] && e=$(( e + 86400 ))
   echo $(( (e - s) / 60 ))
 }
 
@@ -79,7 +81,8 @@ cmd_start() {
 
   local day start
   day=$(date '+%b %-d' | tr '[:upper:]' '[:lower:]')
-  start=$(fmt_time "${at:-now}")
+  [ -n "$at" ] || at="@$(( $(date +%s) / 1800 * 1800 ))"
+  start=$(fmt_time "$at")
 
   local block heading
   heading="$day, $start-"
