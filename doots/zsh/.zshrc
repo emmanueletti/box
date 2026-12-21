@@ -283,6 +283,7 @@ alias mrun='mise run'
 alias mup='mise update && mise prune'
 
 # rust
+alias rust='evcxr'
 alias rustb='rustup doc --book'
 
 # =========================================================
