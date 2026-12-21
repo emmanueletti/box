@@ -2,7 +2,6 @@
   name = Emmanuel Etti
   email = emmanueletti@gmail.com
 [core]
-	editor = $EDITOR
   commitGraph = true
 	excludesfile = ~/.gitignore_global
 [diff]
