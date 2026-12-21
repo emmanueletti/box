@@ -2,9 +2,10 @@
 go = "latest"
 node = "latest"
 python = "latest"
-ruby = "4.0.10"
-rust = "latest"
 uv = "latest"
+ruby = "4.0.10"
+rust = "nightly"
+cargo-binstall = "latest"
 
 "gem:herb" = "latest"
 "gem:rails" = "latest"
@@ -24,8 +25,15 @@ uv = "latest"
 
 marksman = "latest"
 
-"github:erasin/hx-lsp" = "latest"
+"cargo:bacon" = "latest"
+"cargo:evcxr_repl" = "latest"
+"cargo:hx-lsp" = "latest"
+"cargo:ouch" = "latest"
+"cargo:vivid" = "latest"
 
+"github:fables-tales/rubyfmt" = { version = "latest", bin_path = "tmp/releases/v{{ version }}-Linux" }
+
+gitui = "latest"
 resvg = "latest"
 stripe = "latest"
 "github:render-oss/cli" = { version = "latest", bin = "render" }
