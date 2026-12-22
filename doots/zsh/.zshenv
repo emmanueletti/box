@@ -1,7 +1,7 @@
 # sourced for ALL zsh (login, interactive, scripts); keep cheap & silent, no subprocesses/output
 
-export EDITOR="hx"
-export VISUAL="hx"
+export EDITOR="hxx"
+export VISUAL="hxx"
 export PAGER="less -R"
 export LESS="-FRXi"
 export MANWIDTH=80
