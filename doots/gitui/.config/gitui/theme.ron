@@ -1,7 +1,0 @@
-// Overrides only. Default cmdbar_bg is ANSI Blue and disabled_fg is DarkGray,
-// which land as grey-on-teal in this light terminal palette.
-(
-    cmdbar_bg: Some("#eee8d5"),
-    command_fg: Some("#073642"),
-    disabled_fg: Some("#839496"),
-)

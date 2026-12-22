@@ -34,7 +34,6 @@ rumdl = "latest"
 
 "github:fables-tales/rubyfmt" = { version = "latest", bin_path = "tmp/releases/v{{ version }}-Linux" }
 
-gitui = "latest"
 resvg = "latest"
 stripe = "latest"
 "github:render-oss/cli" = { version = "latest", bin = "render" }
