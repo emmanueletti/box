@@ -162,6 +162,6 @@ trusted = ["~/projects/itsusstudio/*"]
 
 # Picked from the terminal's dark/light mode (mode 2031).
 [theme]
-dark = "custom_terminal_base"
-light = "github_light"
+dark = "dark_plus"
+light = "gruvbox_light_hard"
 fallback = "custom_terminal_base"
