@@ -91,6 +91,7 @@ C-r = ":reload-all"
 C-s = ":write"
 
 "C-/" = ["toggle_comments"]
+"C-7" = ["toggle_comments"] # what Ctrl+/ arrives as inside tmux
 "C-`" = "switch_case"
 C-j = "save_selection"
 S-z = ":toggle gutters.line-numbers.min-width 3 40 95" # cycle gutter width
@@ -121,6 +122,7 @@ x = "select_line_below"
 X = "select_line_above"
 "^" = "extend_to_first_nonwhitespace"
 "C-/" = ["toggle_comments"]
+"C-7" = ["toggle_comments"] # what Ctrl+/ arrives as inside tmux
 
 [keys.select.g]
 left = "goto_first_nonwhitespace"

@@ -1,0 +1,96 @@
+# Colours from Ghostty's Parchment theme.
+"attribute" = "purple"
+"keyword" = "purple"
+"keyword.control" = "red"
+"function" = "blue"
+"type" = "yellow"
+"constructor" = "yellow"
+"constant" = "cyan"
+"string" = "green"
+"string.special" = "cyan"
+"variable" = "fg"
+"variable.builtin" = "red"
+"variable.other.member" = "cyan"
+"operator" = "fg"
+"punctuation" = "dim"
+"namespace" = "purple"
+"tag" = "blue"
+"label" = "purple"
+"special" = "red"
+"comment" = "dim"
+
+"markup.heading" = { fg = "blue", modifiers = ["bold"] }
+"markup.list" = "red"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.link.url" = { fg = "blue", modifiers = ["underlined"] }
+"markup.link.text" = "purple"
+"markup.quote" = "dim"
+"markup.raw" = "green"
+
+"diff.plus" = "green"
+"diff.delta" = "yellow"
+"diff.minus" = "red"
+
+"ui.background" = { bg = "bg" }
+"ui.text" = "fg"
+"ui.text.focus" = { fg = "blue", modifiers = ["bold"] }
+"ui.text.inactive" = "dim"
+
+# Shade only the line numbers, so the spacer and diff columns leave a gap before the text.
+"ui.gutter" = { bg = "bg" }
+"ui.linenr" = { fg = "dim", bg = "bg2" }
+"ui.linenr.selected" = { fg = "fg", bg = "ui", modifiers = ["bold"] }
+
+"ui.bufferline" = { fg = "fg", bg = "ui" }
+"ui.bufferline.background" = { bg = "ui" }
+"ui.bufferline.active" = { fg = "bg", bg = "fg", modifiers = ["bold"] }
+
+"ui.statusline" = { fg = "fg", bg = "ui" }
+"ui.statusline.inactive" = { fg = "dim", bg = "bg2" }
+"ui.statusline.normal" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "purple", modifiers = ["bold"] }
+
+"ui.cursor" = { modifiers = ["reversed"] }
+"ui.cursor.primary" = { fg = "bg", bg = "cursor" }
+"ui.cursor.match" = { bg = "ui", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "bg2" }
+"ui.selection" = { bg = "ui" }
+
+"ui.popup" = { bg = "bg2" }
+"ui.menu" = { fg = "fg", bg = "bg2" }
+"ui.menu.selected" = { fg = "bg", bg = "blue" }
+"ui.help" = { fg = "fg", bg = "bg2" }
+"ui.window" = "dim"
+"ui.virtual.ruler" = { bg = "bg2" }
+"ui.virtual.whitespace" = "faint"
+"ui.virtual.indent-guide" = "faint"
+"ui.virtual.inlay-hint" = { fg = "dim", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "red", modifiers = ["bold"] }
+
+"error" = "red"
+"warning" = "yellow"
+"info" = "blue"
+"hint" = "cyan"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+[palette]
+bg     = "#fdf7e7"
+bg2    = "#f3ecd8"
+ui     = "#e5dcc3"
+faint  = "#cfc6ae"
+fg     = "#1a1a1a"
+dim    = "#55514b"
+cursor = "#7a5700"
+red    = "#851c1c"
+green  = "#0d6030"
+yellow = "#685000"
+blue   = "#164a9b"
+purple = "#663194"
+cyan   = "#004a58"

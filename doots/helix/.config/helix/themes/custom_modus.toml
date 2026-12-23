@@ -1,0 +1,8 @@
+inherits = "modus_operandi_tinted"
+
+# Active buffer is the dark one on the track.
+"ui.bufferline.active" = { fg = "bg-main", bg = "fg-main", modifiers = ["bold"] }
+
+# Shade only the line numbers, so the spacer and diff columns leave a gap before the text.
+"ui.gutter" = { bg = "bg-main" }
+"ui.gutter.selected" = { bg = "bg-main" }

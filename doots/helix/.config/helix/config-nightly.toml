@@ -1,6 +1,10 @@
 # TODO: once plugin system is finished, add the following plugins
 # https://github.com/thomasschafer/scooter.hx
 
+[theme]
+dark = "dark_plus"
+light = "custom_parchment"
+fallback = "custom_terminal_base"
 
 [editor]
 true-color = true
@@ -93,6 +97,7 @@ C-r = ":reload-all"
 C-s = ":write"
 
 "C-/" = ["toggle_comments"]
+"C-7" = ["toggle_comments"] # what Ctrl+/ arrives as inside tmux
 "C-`" = "switch_case"
 C-j = "save_selection"
 S-z = ":toggle gutters.line-numbers.min-width 3 40 95" # cycle gutter width
@@ -121,6 +126,7 @@ x = "select_line_below"
 X = "select_line_above"
 "^" = "extend_to_first_nonwhitespace"
 "C-/" = ["toggle_comments"]
+"C-7" = ["toggle_comments"] # what Ctrl+/ arrives as inside tmux
 
 [keys.select.g]
 left = "goto_first_nonwhitespace"
@@ -159,9 +165,3 @@ e = ':pipe ruby ~/.config/helix/scripts/rails-extract-partial.rb %{buffer_name}'
 # Workspaces under itsusstudio are my own code; oss and client repos still prompt.
 [editor.workspace-trust]
 trusted = ["~/projects/itsusstudio/*"]
-
-# Picked from the terminal's dark/light mode (mode 2031).
-[theme]
-dark = "dark_plus"
-light = "gruvbox_light_hard"
-fallback = "custom_terminal_base"
