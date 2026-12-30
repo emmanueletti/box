@@ -1,0 +1,23 @@
+# Terminal colours plus tab-style buffer names. Made for a dark terminal.
+inherits = "base16_terminal"
+
+"ui.background" = {}
+"ui.window" = {}
+"ui.gutter" = {}
+"ui.virtual.ruler" = {}
+"ui.linenr" = { fg = "gray" }
+"comment" = { fg = "gray" }
+"ui.cursor" = { modifiers = ["reversed"] }
+"ui.cursor.primary" = { modifiers = ["reversed"] }
+"ui.linenr.selected" = { modifiers = ["bold"] }
+"ui.text.focus" = { fg = "blue", modifiers = ["bold"] }
+
+"ui.bufferline" = { fg = "light-gray", bg = "gray", modifiers = ["dim"] }
+"ui.bufferline.background" = { bg = "gray" }
+"ui.bufferline.active" = { fg = "white", bg = "default", modifiers = ["bold"] }
+"ui.menu" = { fg = "white", bg = "gray" }
+"ui.menu.selected" = { fg = "black", bg = "blue", modifiers = ["bold"] }
+"ui.popup" = { fg = "white", bg = "gray" }
+"ui.help" = { fg = "white", bg = "gray" }
+"ui.statusline" = { fg = "white", bg = "gray" }
+"ui.statusline.inactive" = { fg = "light-gray", bg = "gray", modifiers = ["dim"] }

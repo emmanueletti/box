@@ -2,9 +2,9 @@
 # https://github.com/thomasschafer/scooter.hx
 
 [theme]
-dark = "dark_plus"
+dark = "custom_terminal_dark"
 light = "custom_parchment"
-fallback = "custom_terminal_base"
+fallback = "custom_terminal_dark"
 
 [editor]
 true-color = true

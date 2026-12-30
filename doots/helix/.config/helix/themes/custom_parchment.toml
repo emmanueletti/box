@@ -32,19 +32,19 @@
 "diff.delta" = "yellow"
 "diff.minus" = "red"
 
-"ui.background" = { bg = "bg" }
+"ui.background" = { fg = "fg", bg = "bg" }
+"ui.background.separator" = "dim"
 "ui.text" = "fg"
 "ui.text.focus" = { fg = "blue", modifiers = ["bold"] }
 "ui.text.inactive" = "dim"
 
-# Shade only the line numbers, so the spacer and diff columns leave a gap before the text.
 "ui.gutter" = { bg = "bg" }
-"ui.linenr" = { fg = "dim", bg = "bg2" }
-"ui.linenr.selected" = { fg = "fg", bg = "ui", modifiers = ["bold"] }
+"ui.linenr" = { fg = "dim" }
+"ui.linenr.selected" = { fg = "fg", modifiers = ["bold"] }
 
-"ui.bufferline" = { fg = "fg", bg = "ui" }
-"ui.bufferline.background" = { bg = "ui" }
-"ui.bufferline.active" = { fg = "bg", bg = "fg", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "dim", bg = "rail" }
+"ui.bufferline.background" = { bg = "rail" }
+"ui.bufferline.active" = { fg = "fg", bg = "bg", modifiers = ["bold"] }
 
 "ui.statusline" = { fg = "fg", bg = "ui" }
 "ui.statusline.inactive" = { fg = "dim", bg = "bg2" }
@@ -84,6 +84,7 @@
 bg     = "#fdf7e7"
 bg2    = "#f3ecd8"
 ui     = "#e5dcc3"
+rail   = "#d8cfc0"
 faint  = "#cfc6ae"
 fg     = "#1a1a1a"
 dim    = "#55514b"

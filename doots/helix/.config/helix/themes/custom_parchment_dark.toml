@@ -1,0 +1,40 @@
+# Parchment with warm ink for paper and cream for ink.
+# Mostly cream: only keywords, strings and constants get a colour.
+inherits = "custom_parchment"
+
+rainbow = ["dim"]
+
+"keyword" = "clay"
+"keyword.control" = "clay"
+"function" = "fg"
+"type" = "sand"
+"constructor" = "sand"
+"constant" = "sand"
+"string" = "sage"
+"string.special" = "sage"
+"variable.builtin" = "fg"
+"variable.other.member" = "fg"
+"attribute" = "fg"
+"namespace" = "sand"
+"tag" = "clay"
+"label" = "fg"
+"special" = "sand"
+
+[palette]
+bg     = "#12110e"
+bg2    = "#1f1c17"
+ui     = "#3d372b"
+rail   = "#3d372b"
+faint  = "#5c5545"
+fg     = "#fbf4e0"
+dim    = "#a89f89"
+cursor = "#f0bc45"
+clay   = "#f0a98a"
+sage   = "#bfd89a"
+sand   = "#f2d184"
+red    = "#ff9285"
+green  = "#bfd89a"
+yellow = "#f2d184"
+blue   = "#a9c8f0"
+purple = "#d9b8e0"
+cyan   = "#a6d4cc"
