@@ -1,0 +1,3 @@
+[code_action]
+# Leave the level 1 title out of generated tables of contents.
+toc.include = [2, 3, 4, 5, 6]
