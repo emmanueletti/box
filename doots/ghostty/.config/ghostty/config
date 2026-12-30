@@ -1,11 +1,8 @@
-theme = dark:Moonfly,light:Parchment
+theme = dark:Tomorrow Night,light:Parchment
 
 # Font
-font-size = 11
-adjust-cell-height = 20%
 font-family = "JetBrains Mono"
 font-family = "Symbols Nerd Font Mono"
-font-style = "SemiBold"
 
 # Disable programming ligatures (calt drives them; liga as a safety net)
 font-feature = -calt
@@ -14,28 +11,17 @@ font-feature = -liga
 macos-option-as-alt = true
 
 # Cursor
-cursor-style = block
 cursor-style-blink = false
 
 # Window
-window-padding-x = 4
-window-padding-y = 4
-window-padding-balance = true
+window-padding-balance = equal
 
 # Shell integration
-shell-integration = detect
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo
 
 # Scrollback
-scrollback-limit-lines = 1000000
-mouse-scroll-multiplier="0.5"
-
-# Clipboard
-clipboard-read = allow
-clipboard-write = allow
-
-# Performance
-gtk-single-instance = detect
+mouse-scroll-multiplier = precision:0.5,discrete:3
+mouse-hide-while-typing = true
 
 # Keybindings
 keybind = ctrl+l=clear_screen
