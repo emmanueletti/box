@@ -3,6 +3,7 @@ zsh
 zsh-autosuggestions
 zsh-syntax-highlighting
 mise
+sccache
 
 # cli tools
 git
