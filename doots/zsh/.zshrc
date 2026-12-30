@@ -175,8 +175,13 @@ alias x='exit'
 alias ..='cd ..'
 alias ...='cd ../..'
 
-alias ls='ls --color=auto --group-directories-first'
-alias ll='ls -lah'
+if (( $+commands[eza] )); then
+  alias ls='eza --group-directories-first'
+  alias ll='eza -lah --group-directories-first'
+else
+  alias ls='ls --color=auto --group-directories-first'
+  alias ll='ls -lah'
+fi
 
 alias box='cd ~/box'
 alias dev='cd ~/projects'
