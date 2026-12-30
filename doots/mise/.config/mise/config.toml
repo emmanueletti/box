@@ -27,6 +27,7 @@ marksman = "latest"
 rumdl = "latest"
 
 "cargo:bacon" = "latest"
+"cargo:cfspeedtest" = "latest"
 "cargo:evcxr_repl" = "latest"
 "cargo:hx-lsp" = "latest"
 "cargo:ouch" = "latest"
